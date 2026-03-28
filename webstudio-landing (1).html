@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebStudio — Создание и продвижение сайтов</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1520;
+    --accent: #00e5ff;
+    --accent2: #ff3d5a;
+    --gold: #f5c842;
+    --text: #e8edf5;
+    --muted: #6a7b90;
+    --border: rgba(0,229,255,0.12);
+    --card-bg: rgba(14,21,32,0.85);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .45;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(8,12,16,0.7);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-decoration: none;
+    position: relative;
+  }
+  .logo span { color: var(--accent2); }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+  }
+  nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color .25s;
+  }
+  nav ul a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--bg) !important;
+    padding: 10px 26px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    transition: background .25s !important;
+  }
+  .nav-cta:hover { background: #00c8e0 !important; color: var(--bg) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(0,229,255,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,61,90,0.06) 0%, transparent 60%);
+  }
+
+  /* Animated grid */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridScroll 20s linear infinite;
+  }
+  @keyframes gridScroll {
+    to { background-position: 60px 60px; }
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    line-height: .92;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  h1 em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+  }
+  h1 .line-red { color: var(--accent2); }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 460px;
+    margin-bottom: 44px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 16px 40px;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,229,255,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 15px 36px;
+    border: 1px solid var(--border);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color .25s, color .25s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .mockup-browser {
+    width: 520px;
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,229,255,0.05);
+    overflow: hidden;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .browser-bar {
+    background: rgba(0,0,0,0.4);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+  }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .url-bar {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: .72rem;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+
+  .browser-content {
+    padding: 0;
+    background: linear-gradient(135deg, #0a1628 0%, #0d1f35 100%);
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Fake website inside browser */
+  .fake-hero {
+    padding: 30px 28px 0;
+  }
+  .fake-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+  .fake-logo-bar { width: 80px; height: 8px; background: var(--accent); border-radius: 2px; }
+  .fake-nav-links { display: flex; gap: 12px; }
+  .fake-link { width: 40px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+  .fake-h1 { width: 75%; height: 14px; background: rgba(255,255,255,0.85); border-radius: 3px; margin-bottom: 12px; }
+  .fake-h2 { width: 55%; height: 10px; background: var(--accent); border-radius: 3px; margin-bottom: 20px; opacity: .8; }
+  .fake-p { width: 90%; height: 6px; background: rgba(255,255,255,0.2); border-radius: 2px; margin-bottom: 9px; }
+  .fake-p.short { width: 65%; }
+  .fake-btn { width: 110px; height: 28px; background: var(--accent2); border-radius: 3px; margin-top: 14px; }
+
+  .fake-cards {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 0 28px;
+  }
+  .fake-card {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    height: 70px;
+    border: 1px solid rgba(0,229,255,0.1);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .fake-card-icon { width: 20px; height: 20px; border-radius: 4px; background: var(--accent); opacity: .6; }
+  .fake-card-line { width: 70%; height: 5px; background: rgba(255,255,255,0.2); border-radius: 2px; }
+
+  /* Glow badge */
+  .glow-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--gold), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spin 8s linear infinite;
+    box-shadow: 0 0 60px rgba(0,229,255,0.3);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .glow-badge-inner {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-align: center;
+    line-height: 1.2;
+    animation: spin 8s linear infinite reverse;
+  }
+  .glow-badge-inner strong { font-size: 1.8rem; color: var(--gold); }
+
+  /* Stats row */
+  .stats-row {
+    display: flex;
+    gap: 50px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .72rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 60px; }
+  .section-tag {
+    font-size: .72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: .95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ── SERVICES ── */
+  .services-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .services-header {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+  }
+  .services-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background .3s;
+    border: 1px solid var(--border);
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-card:hover { background: rgba(0,229,255,0.04); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .icon-web { background: rgba(0,229,255,0.1); }
+  .icon-seo { background: rgba(245,200,66,0.1); }
+  .icon-ads { background: rgba(255,61,90,0.1); }
+  .icon-design { background: rgba(0,229,255,0.1); }
+  .icon-smm { background: rgba(245,200,66,0.1); }
+  .icon-analytics { background: rgba(255,61,90,0.1); }
+
+  .service-num {
+    position: absolute;
+    top: 36px; right: 36px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .service-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .service-desc {
+    font-size: .85rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .service-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: .78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* ── PROCESS ── */
+  .process-section {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .process-header { margin-bottom: 70px; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+  }
+
+  .step {
+    padding: 0 24px;
+    text-align: center;
+  }
+  .step-circle {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    background: var(--bg);
+    position: relative;
+    z-index: 1;
+  }
+  .step-title { font-weight: 700; font-size: .95rem; margin-bottom: 12px; }
+  .step-desc { font-size: .83rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .portfolio-inner { max-width: 1200px; margin: 0 auto; }
+  .portfolio-header { margin-bottom: 60px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 260px 220px;
+    gap: 3px;
+  }
+  .pf-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: var(--bg);
+  }
+  .pf-item:first-child { grid-row: span 2; }
+  .pf-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+    display: block;
+  }
+  .pf-item:hover .pf-img { transform: scale(1.05); }
+  .pf-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+  .pf-item:hover .pf-overlay { opacity: 1; }
+  .pf-label { font-size: .85rem; font-weight: 700; color: #fff; }
+  .pf-tag { font-size: .7rem; color: var(--accent); letter-spacing: 2px; }
+
+  /* Colored placeholder images */
+  .pf-mock {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .pf-mock-1 { background: linear-gradient(135deg, #0a2040 0%, #0d3060 50%, #0a1e3a 100%); }
+  .pf-mock-2 { background: linear-gradient(135deg, #1a0a20 0%, #2d0d40 100%); }
+  .pf-mock-3 { background: linear-gradient(135deg, #0a1a10 0%, #0d3020 100%); }
+  .pf-mock-4 { background: linear-gradient(135deg, #201008 0%, #402010 100%); }
+  .pf-mock-5 { background: linear-gradient(135deg, #0a1a28 0%, #102030 100%); }
+
+  .pf-mock::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(0,229,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .pf-icon {
+    font-size: 3rem;
+    opacity: .15;
+    z-index: 1;
+  }
+  .pf-name {
+    position: absolute;
+    bottom: 16px; left: 20px;
+    z-index: 2;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── PRICING ── */
+  .pricing-section { max-width: 1200px; margin: 0 auto; }
+  .pricing-header { margin-bottom: 60px; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .price-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 44px 36px;
+    position: relative;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .price-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .price-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(0,229,255,0.06) 0%, transparent 100%);
+  }
+  .featured-tag {
+    position: absolute;
+    top: -13px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--bg);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .price-plan {
+    font-size: .75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .price-amount span { font-size: 1.5rem; color: var(--muted); }
+  .price-note { font-size: .8rem; color: var(--muted); margin-bottom: 32px; }
+  .price-features { list-style: none; margin-bottom: 36px; }
+  .price-features li {
+    font-size: .85rem;
+    color: var(--muted);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .price-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+  .price-features li.inactive { color: rgba(106,123,144,0.5); }
+  .price-features li.inactive::before { color: rgba(106,123,144,0.3); content: '—'; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .test-inner { max-width: 1200px; margin: 0 auto; }
+  .test-header { margin-bottom: 60px; }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .test-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px;
+    position: relative;
+  }
+  .test-quote {
+    font-size: 4rem;
+    color: var(--accent);
+    opacity: .15;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: -10px;
+  }
+  .test-text {
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .test-author { display: flex; align-items: center; gap: 16px; }
+  .test-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bg);
+    flex-shrink: 0;
+  }
+  .av-1 { background: var(--accent); }
+  .av-2 { background: var(--gold); }
+  .av-3 { background: var(--accent2); }
+  .test-name { font-weight: 700; font-size: .9rem; }
+  .test-role { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+  .stars { color: var(--gold); font-size: .8rem; margin-bottom: 16px; }
+
+  /* ── CONTACT / CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,229,255,0.07), transparent 70%);
+  }
+  .cta-section .section-tag { justify-content: center; }
+  .cta-section .section-tag::after { display: none; }
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 50px;
+    position: relative;
+  }
+  .contact-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .form-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 16px 24px;
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: .9rem;
+    width: 280px;
+    outline: none;
+    transition: border-color .25s;
+  }
+  .form-input::placeholder { color: var(--muted); }
+  .form-input:focus { border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid var(--border);
+    padding: 50px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .footer-logo span { color: var(--accent2); }
+  .footer-copy { font-size: .78rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a {
+    font-size: .78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  [data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [data-reveal-delay="1"] { transition-delay: .1s; }
+  [data-reveal-delay="2"] { transition-delay: .2s; }
+  [data-reveal-delay="3"] { transition-delay: .3s; }
+  [data-reveal-delay="4"] { transition-delay: .4s; }
+  [data-reveal-delay="5"] { transition-delay: .5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { margin-top: 40px; }
+    .mockup-browser { width: 100%; }
+    section { padding: 70px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .portfolio-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .pf-item:first-child { grid-row: auto; height: 260px; }
+    .pf-item { height: 200px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .stats-row { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">WEB<span>STUDIO</span></a>
+  <ul>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#process">Процесс</a></li>
+    <li><a href="#portfolio">Портфолио</a></li>
+    <li><a href="#pricing">Цены</a></li>
+    <li><a href="#contact" class="nav-cta">Связаться</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Цифровое агентство</div>
+    <h1>
+      Создаём<br>
+      <em>сайты</em><br>
+      <span class="line-red">которые продают</span>
+    </h1>
+    <p class="hero-desc">
+      Разрабатываем современные сайты и выводим их в топ поисковых систем. Комплексный подход: от дизайна до первых клиентов.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Начать проект</a>
+      <a href="#portfolio" class="btn-outline">Портфолио</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">230+</div>
+        <div class="stat-label">Проектов</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8 лет</div>
+        <div class="stat-label">На рынке</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Довольных клиентов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div style="position:relative;">
+      <div class="mockup-browser">
+        <div class="browser-bar">
+          <div class="dots">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+          </div>
+          <div class="url-bar">🔒 webstudio.ru/your-project</div>
+        </div>
+        <div class="browser-content">
+          <div class="fake-hero">
+            <div class="fake-nav">
+              <div class="fake-logo-bar"></div>
+              <div class="fake-nav-links">
+                <div class="fake-link"></div>
+                <div class="fake-link"></div>
+                <div class="fake-link"></div>
+              </div>
+            </div>
+            <div class="fake-h1"></div>
+            <div class="fake-h2"></div>
+            <div class="fake-p"></div>
+            <div class="fake-p short"></div>
+            <div class="fake-btn"></div>
+          </div>
+          <div class="fake-cards">
+            <div class="fake-card">
+              <div class="fake-card-icon"></div>
+              <div class="fake-card-line"></div>
+            </div>
+            <div class="fake-card">
+              <div class="fake-card-icon" style="background:var(--gold)"></div>
+              <div class="fake-card-line"></div>
+            </div>
+            <div class="fake-card">
+              <div class="fake-card-icon" style="background:var(--accent2)"></div>
+              <div class="fake-card-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="glow-badge">
+        <div class="glow-badge-inner">
+          <strong>TOP</strong>
+          Google
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div class="section-tag">Что мы делаем</div>
+    <h2 class="section-title">Полный спектр<br>цифровых услуг</h2>
+    <p class="section-sub">От идеи до стабильного потока клиентов — сопровождаем на каждом этапе</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card" data-reveal>
+      <span class="service-num">01</span>
+      <div class="service-icon icon-web">🌐</div>
+      <div class="service-title">Создание сайтов</div>
+      <p class="service-desc">Разрабатываем лендинги, корпоративные сайты и интернет-магазины. Быстрая загрузка, адаптивный дизайн, конверсия в основе.</p>
+      <a href="#" class="service-arrow">Подробнее →</a>
+    </div>
+
+    <div class="service-card" data-reveal data-reveal-delay="1">
+      <span class="service-num">02</span>
+      <div class="service-icon icon-seo">📈</div>
+      <div class="service-title">SEO-продвижение</div>
+      <p class="service-desc">Выводим сайт в ТОП-10 Google и Яндекс. Технический аудит, семантика, внешние ссылки — всё включено.</p>
+      <a href="#" class="service-arrow">Подробнее →</a>
+    </div>
+
+    <div class="service-card" data-reveal data-reveal-delay="2">
+      <span class="service-num">03</span>
+      <div class="service-icon icon-ads">🎯</div>
+      <div class="service-title">Контекстная реклама</div>
+      <p class="service-desc">Настраиваем Яндекс.Директ и Google Ads. Целевые заявки уже на следующий день после запуска кампании.</p>
+      <a href="#" class="service-arrow">Подробнее →</a>
+    </div>
+
+    <div class="service-card" data-reveal data-reveal-delay="3">
+      <span class="service-num">04</span>
+      <div class="service-icon icon-design">🎨</div>
+      <div class="service-title">UI/UX дизайн</div>
+      <p class="service-desc">Создаём интерфейсы, которые удерживают пользователя и ведут его к целевому действию. Прототипы и дизайн-системы.</p>
+      <a href="#" class="service-arrow">Подробнее →</a>
+    </div>
+
+    <div class="service-card" data-reveal data-reveal-delay="4">
+      <span class="service-num">05</span>
+      <div class="service-icon icon-smm">📱</div>
+      <div class="service-title">SMM и контент</div>
+      <p class="service-desc">Ведение соцсетей, разработка контент-стратегии, создание вирусных публикаций и рост аудитории.</p>
+      <a href="#" class="service-arrow">Подробнее →</a>
+    </div>
+
+    <div class="service-card" data-reveal data-reveal-delay="5">
+      <span class="service-num">06</span>
+      <div class="service-icon icon-analytics">📊</div>
+      <div class="service-title">Аналитика и CRO</div>
+      <p class="service-desc">Настраиваем сквозную аналитику, A/B тесты и повышаем конверсию сайта. Решения на основе данных.</p>
+      <a href="#" class="service-arrow">Подробнее →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="process-section">
+    <div class="process-header" data-reveal>
+      <div class="section-tag">Как мы работаем</div>
+      <h2 class="section-title">4 шага к результату</h2>
+      <p class="section-sub">Прозрачный процесс без неожиданностей</p>
+    </div>
+    <div class="process-steps">
+      <div class="step" data-reveal>
+        <div class="step-circle">01</div>
+        <div class="step-title">Бриф и анализ</div>
+        <p class="step-desc">Изучаем вашу нишу, конкурентов и целевую аудиторию. Определяем цели и KPI проекта.</p>
+      </div>
+      <div class="step" data-reveal data-reveal-delay="1">
+        <div class="step-circle">02</div>
+        <div class="step-title">Стратегия</div>
+        <p class="step-desc">Составляем детальный план: структура, дизайн-концепция, технический стек, сроки.</p>
+      </div>
+      <div class="step" data-reveal data-reveal-delay="2">
+        <div class="step-circle">03</div>
+        <div class="step-title">Разработка</div>
+        <p class="step-desc">Дизайн, вёрстка, программирование с регулярными демонстрациями и вашим участием.</p>
+      </div>
+      <div class="step" data-reveal data-reveal-delay="3">
+        <div class="step-circle">04</div>
+        <div class="step-title">Запуск и рост</div>
+        <p class="step-desc">Публикуем, настраиваем аналитику и продвижение. Сопровождаем после сдачи проекта.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section" id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header" data-reveal>
+      <div>
+        <div class="section-tag">Наши работы</div>
+        <h2 class="section-title">Портфолио</h2>
+      </div>
+      <a href="#" class="btn-outline" style="white-space:nowrap">Все проекты</a>
+    </div>
+    <div class="portfolio-grid">
+      <div class="pf-item">
+        <div class="pf-mock pf-mock-1">
+          <div class="pf-icon">🏗️</div>
+          <div class="pf-name">StroyCorp</div>
+        </div>
+        <div class="pf-overlay">
+          <div>
+            <div class="pf-tag">Корпоративный сайт · SEO</div>
+            <div class="pf-label">StroyCorp — строительная компания</div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-item">
+        <div class="pf-mock pf-mock-2">
+          <div class="pf-icon">💄</div>
+          <div class="pf-name">Luxe Beauty</div>
+        </div>
+        <div class="pf-overlay">
+          <div>
+            <div class="pf-tag">Интернет-магазин</div>
+            <div class="pf-label">Luxe Beauty Shop</div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-item">
+        <div class="pf-mock pf-mock-3">
+          <div class="pf-icon">🌿</div>
+          <div class="pf-name">EcoFood</div>
+        </div>
+        <div class="pf-overlay">
+          <div>
+            <div class="pf-tag">Лендинг · Реклама</div>
+            <div class="pf-label">EcoFood Delivery</div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-item">
+        <div class="pf-mock pf-mock-4">
+          <div class="pf-icon">🏠</div>
+          <div class="pf-name">DomRielt</div>
+        </div>
+        <div class="pf-overlay">
+          <div>
+            <div class="pf-tag">Корпоративный · SEO</div>
+            <div class="pf-label">DomRielt недвижимость</div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-item">
+        <div class="pf-mock pf-mock-5">
+          <div class="pf-icon">⚕️</div>
+          <div class="pf-name">MedClinic</div>
+        </div>
+        <div class="pf-overlay">
+          <div>
+            <div class="pf-tag">Лендинг · Контекст</div>
+            <div class="pf-label">MedClinic медицина</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-section">
+    <div class="pricing-header" data-reveal>
+      <div class="section-tag">Прозрачные цены</div>
+      <h2 class="section-title">Выберите тариф</h2>
+      <p class="section-sub">Фиксированная стоимость — никаких скрытых платежей</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card" data-reveal>
+        <div class="price-plan">Старт</div>
+        <div class="price-amount">49 990<span>₽</span></div>
+        <p class="price-note">Разовая оплата · Срок 2–3 недели</p>
+        <ul class="price-features">
+          <li>Лендинг до 7 секций</li>
+          <li>Адаптивный дизайн</li>
+          <li>Базовое SEO</li>
+          <li>Форма захвата лидов</li>
+          <li>Подключение аналитики</li>
+          <li class="inactive">Интернет-магазин</li>
+          <li class="inactive">SEO-продвижение</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center">Выбрать</a>
+      </div>
+
+      <div class="price-card featured" data-reveal data-reveal-delay="2">
+        <div class="featured-tag">Популярный выбор</div>
+        <div class="price-plan">Бизнес</div>
+        <div class="price-amount" style="color:var(--accent)">119 990<span>₽</span></div>
+        <p class="price-note">Разовая оплата · Срок 4–6 недель</p>
+        <ul class="price-features">
+          <li>Многостраничный сайт</li>
+          <li>Уникальный дизайн</li>
+          <li>Полноценное SEO</li>
+          <li>CRM интеграция</li>
+          <li>Личный кабинет</li>
+          <li>3 месяца поддержки</li>
+          <li class="inactive">Магазин 1000+ товаров</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="display:block;text-align:center">Выбрать</a>
+      </div>
+
+      <div class="price-card" data-reveal data-reveal-delay="4">
+        <div class="price-plan">Премиум</div>
+        <div class="price-amount">от 249 990<span>₽</span></div>
+        <p class="price-note">Индивидуально · Срок от 2 месяцев</p>
+        <ul class="price-features">
+          <li>Интернет-магазин</li>
+          <li>Дизайн-система</li>
+          <li>SEO + реклама 3 мес.</li>
+          <li>Мобильное приложение</li>
+          <li>Выделенный менеджер</li>
+          <li>12 месяцев поддержки</li>
+          <li>SLA гарантия</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center">Обсудить проект</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="test-inner">
+    <div class="test-header" data-reveal>
+      <div class="section-tag">Отзывы</div>
+      <h2 class="section-title">Говорят клиенты</h2>
+    </div>
+    <div class="test-grid">
+
+      <div class="test-card" data-reveal>
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Заказали лендинг и SEO-продвижение. За 3 месяца вышли в ТОП-5 по ключевым запросам. Количество заявок выросло в 4 раза. Команда работает быстро и профессионально.</p>
+        <div class="test-author">
+          <div class="test-avatar av-1">А</div>
+          <div>
+            <div class="test-name">Алексей Морозов</div>
+            <div class="test-role">Директор, СтройМаркет</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card" data-reveal data-reveal-delay="2">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Очень довольна результатом! Сайт получился современным и удобным. Продажи в интернет-магазине выросли на 60% за первые два месяца после запуска рекламы.</p>
+        <div class="test-author">
+          <div class="test-avatar av-2">М</div>
+          <div>
+            <div class="test-name">Мария Козлова</div>
+            <div class="test-role">Владелец, Luxe Beauty</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card" data-reveal data-reveal-delay="4">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Работаем с WebStudio уже 2 года. Они полностью взяли на себя наше цифровое присутствие. Профессиональный подход, всегда на связи, постоянный рост трафика.</p>
+        <div class="test-author">
+          <div class="test-avatar av-3">Д</div>
+          <div>
+            <div class="test-name">Дмитрий Волков</div>
+            <div class="test-role">CEO, MedClinic</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div class="section-tag" style="justify-content:center">Готовы начать?</div>
+  <h2 data-reveal>Запустим ваш<br><em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--accent)">проект</em> вместе</h2>
+  <p class="cta-sub" data-reveal>Оставьте заявку — свяжемся в течение 30 минут и обсудим детали</p>
+  <div class="contact-form" data-reveal>
+    <input type="text" class="form-input" placeholder="Ваше имя">
+    <input type="tel" class="form-input" placeholder="Телефон / Telegram">
+    <button class="btn-primary" onclick="handleSubmit(this)">Получить консультацию</button>
+  </div>
+  <p style="font-size:.75rem;color:var(--muted);margin-top:20px;position:relative">Бесплатно · Без обязательств · Конфиденциально</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WEB<span>STUDIO</span></div>
+  <div class="footer-links">
+    <a href="#">Политика конфиденциальности</a>
+    <a href="#">Условия работы</a>
+    <a href="#">Контакты</a>
+  </div>
+  <div class="footer-copy">© 2025 WebStudio. Все права защищены.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Smooth CTA
+  function handleSubmit(btn) {
+    const original = btn.textContent;
+    btn.textContent = '✓ Отправлено! Позвоним скоро';
+    btn.style.background = '#00c840';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3000);
+  }
+
+  // Animate stat numbers
+  function animateNum(el, target, suffix) {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.round(current) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num');
+        if (nums[0]) animateNum(nums[0], 230, '+');
+        if (nums[1]) { nums[1].textContent = '8 лет'; }
+        if (nums[2]) animateNum(nums[2], 97, '%');
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsRow = document.querySelector('.stats-row');
+  if (statsRow) statsObserver.observe(statsRow);
+</script>
+</body>
+</html>
